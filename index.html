@@ -41,6 +41,20 @@ section{padding:84px 0}.sec-head{display:flex;justify-content:space-between;alig
 .sale-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.sale-grid div{background:#fff;border-radius:22px;padding:24px}
 .sale-grid b{font-size:18px;display:block;margin-bottom:9px}.sale-grid span{color:var(--mut);line-height:1.7;font-size:14.5px}
 .price-note{margin-top:18px;background:#fff;border-radius:18px;padding:20px 24px;line-height:1.75}.price-note b{color:var(--green)}
+.pricing{margin-top:24px}.pricing h3{font-size:28px;font-weight:900;margin-bottom:6px}.pricing .sub{color:var(--mut);line-height:1.75;margin-bottom:20px}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.price-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.price-card.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.price-card .plan{font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.price-card .badge{background:#FFD84D;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800}
+.price-card .amount{font-size:42px;font-weight:900;margin:16px 0 4px}.price-card .amount small{font-size:14px;font-weight:700;color:var(--mut)}
+.price-card.hot .amount small{color:#B8B2A4}
+.price-card .cap{color:var(--green);font-weight:800;margin-bottom:14px}.price-card.hot .cap{color:#FFD84D}
+.price-card ul{list-style:none}.price-card li{padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.6}
+.price-card.hot li{border-top-color:#3A362E}
+.price-foot{margin-top:16px;background:#E7F7EF;border-radius:18px;padding:20px 24px;line-height:1.85}
+.price-foot b{color:var(--green)}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}.pricing h3{font-size:24px}}
 .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .svc{padding:38px 34px 6px 0}.svc+.svc{border-left:1px solid var(--line);padding-left:34px}
 .svc h3{font-size:24px;font-weight:900;margin-bottom:13px}.svc p{color:var(--mut);line-height:1.8;font-size:15px}
@@ -152,8 +166,18 @@ footer{padding:42px 0 54px;color:var(--mut);font-size:14px}footer .wrap{display:
 <div><b>每日考勤日报</b><span>应到、实到、请假、缺勤人数与名单自动汇总，不用手工统计。</span></div>
 <div><b>老师手机操作</b><span>不用守着电脑，老师拿手机就能完成点名与查看。</span></div>
 <div><b>按机构需求对接</b><span>班级、老师、场次按你们学校或机构的实际排课来配置开通。</span></div>
-</div><div class="price-note"><b>采购说明：</b>价格与开通方式以人工沟通确认为准，先聊清学生人数、班级与场次需求，再确认方案，不乱报价、不先交月费。</div></div>
-</div></div></section>
+</div><div class="price-note"><b>对接说明：</b>数据放在机构自己的飞书多维表格或企业微信后台，工作室提供模板、点名入口和日报机器人，机构自己掌控数据；年费含系统使用、维护和升级。</div></div>
+</div>
+<div class="pricing"><h3>明码标价，先试用再付费</h3><p class="sub">免费试用 1 个月，数据保留，满意再付费，不用先交钱才让用。</p>
+<div class="price-grid">
+<div class="price-card"><div class="plan">免费试用</div><div class="amount">¥0<small> / 1 个月</small></div><div class="cap">先用起来再决定</div><ul><li>完整考勤功能试用</li><li>试用期数据保留</li><li>满意再付费开通</li></ul></div>
+<div class="price-card"><div class="plan">基础版</div><div class="amount">¥599<small> / 年 / 校区</small></div><div class="cap">200 名学生以内</div><ul><li>按场次点名</li><li>每日考勤日报</li><li>请假缺勤名单</li><li>老师手机操作</li></ul></div>
+<div class="price-card hot"><div class="plan">标准版<span class="badge">推荐</span></div><div class="amount">¥999<small> / 年 / 校区</small></div><div class="cap">500 名学生以内</div><ul><li>基础版全部功能</li><li>课时统计</li><li>欠费提醒</li><li>月度报表导出</li></ul></div>
+<div class="price-card"><div class="plan">多校区</div><div class="amount">¥799<small> / 年 / 校区起</small></div><div class="cap">第二个校区起</div><ul><li>数据分校区隔离</li><li>总部汇总查看</li><li>按校区分别配置</li></ul></div>
+</div>
+<div class="price-foot"><b>对接实施费 ¥499 一次性：</b>帮机构搭好飞书多维表格或企业微信后台、导入学生名单、培训老师，首批合作机构免实施费。需要排课、收费、家长通知等定制功能，单独报价，先聊清需求再确认。</div>
+</div>
+</div></section>
 
 <section id="dev" style="padding-top:8px"><div class="wrap">
 <div class="sec-head"><div><div class="no">03 — 承接开发</div><h2>承接开发：软件、<br>小程序、App</h2></div><p>先看效果图、你点头再开发；每一步打包真机验证，不做假按钮和「敬请期待」。</p></div>
