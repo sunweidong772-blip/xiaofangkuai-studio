@@ -375,7 +375,7 @@ input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 (function(){
 var overlay=document.getElementById("wxchat-overlay"),frame=document.getElementById("wxchat-frame"),loaded=false;
 function openWxChat(e){if(e)e.preventDefault();overlay.classList.add("open");
- if(!loaded){loaded=true;var q=new URLSearchParams({openid:"o9U-85lC4tEhp6i-IRLGlUfDWHyc",robotName:"小方块客服",mode:"fullscreen",position:"bottom-right",offset:"24",defaultOpen:"true"});
+ if(!loaded){loaded=true;var q=new URLSearchParams({openid:"o9U-85lC4tEhp6i-IRLGlUfDWHyc",robotName:"小方块客服",mode:"fullscreen",position:"bottom-right",offset:"24",defaultOpen:"false"});
  frame.src="https://chatbot.weixin.qq.com/sdk_webapp/auth/2ZW2QbO0s0epAENW8Q5kM0LK4lukOk?"+q.toString();}}
 function closeWxChat(){overlay.classList.remove("open");document.body.style.overflow="";}
 document.getElementById("wxchat-launcher").addEventListener("click",openWxChat);
@@ -383,7 +383,6 @@ document.getElementById("wxchat-close").addEventListener("click",closeWxChat);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeWxChat();});
 document.querySelectorAll("[data-open-wxchat]").forEach(function(el){el.addEventListener("click",openWxChat);});
 window.openWxChat=openWxChat;
-openWxChat();
 })();
 </script>
 </body></html>
