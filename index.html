@@ -356,12 +356,12 @@ input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 </script>
 <!-- 微信智能客服：自有入口按钮打开全屏会话（SDK 气泡内页空白且无 open API） -->
 <style>
-#wxchat-launcher{position:fixed;left:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#111;color:#fff;border:none;border-radius:999px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:inherit}
+#wxchat-launcher{position:fixed;right:18px;bottom:18px;z-index:2147483000;display:flex;align-items:center;gap:8px;background:#111;color:#fff;border:none;border-radius:999px;padding:13px 18px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.28);font-family:inherit}
 #wxchat-launcher svg{width:20px;height:20px;flex:none}
-#wxchat-overlay{position:fixed;inset:0;z-index:2147483001;background:rgba(20,12,16,.45);display:none;align-items:flex-end;justify-content:center}
+#wxchat-overlay{position:fixed;inset:0;z-index:2147483001;background:transparent;display:none;align-items:flex-end;justify-content:flex-end;padding:12px;pointer-events:none;box-sizing:border-box}
 #wxchat-overlay.open{display:flex}
-#wxchat-box{width:min(480px,100vw);height:min(640px,88vh);background:#fff;border-radius:20px 20px 0 0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
-@media(min-width:641px){#wxchat-overlay{align-items:center}#wxchat-box{border-radius:20px}}
+#wxchat-box{width:min(400px,calc(100vw - 24px));height:min(600px,75vh);background:#fff;border-radius:20px;pointer-events:auto;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+
 #wxchat-head{display:flex;align-items:center;justify-content:space-between;background:#111;color:#fff;padding:13px 16px;font-weight:800}
 #wxchat-close{background:none;border:none;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:2px 6px}
 #wxchat-frame{flex:1;width:100%;border:0;background:#fff}
@@ -374,8 +374,8 @@ input.addEventListener("keydown",function(e){if(e.key==="Enter")send();});
 <script>
 (function(){
 var overlay=document.getElementById("wxchat-overlay"),frame=document.getElementById("wxchat-frame"),loaded=false;
-function openWxChat(e){if(e)e.preventDefault();overlay.classList.add("open");document.body.style.overflow="hidden";
- if(!loaded){loaded=true;var q=new URLSearchParams({openid:"o9U-85lC4tEhp6i-IRLGlUfDWHyc",robotName:"小方块客服",mode:"fullscreen",position:"bottom-left",offset:"24",defaultOpen:"true"});
+function openWxChat(e){if(e)e.preventDefault();overlay.classList.add("open");
+ if(!loaded){loaded=true;var q=new URLSearchParams({openid:"o9U-85lC4tEhp6i-IRLGlUfDWHyc",robotName:"小方块客服",mode:"fullscreen",position:"bottom-right",offset:"24",defaultOpen:"true"});
  frame.src="https://chatbot.weixin.qq.com/sdk_webapp/auth/2ZW2QbO0s0epAENW8Q5kM0LK4lukOk?"+q.toString();}}
 function closeWxChat(){overlay.classList.remove("open");document.body.style.overflow="";}
 document.getElementById("wxchat-launcher").addEventListener("click",openWxChat);
@@ -383,6 +383,7 @@ document.getElementById("wxchat-close").addEventListener("click",closeWxChat);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeWxChat();});
 document.querySelectorAll("[data-open-wxchat]").forEach(function(el){el.addEventListener("click",openWxChat);});
 window.openWxChat=openWxChat;
+openWxChat();
 })();
 </script>
 </body></html>
