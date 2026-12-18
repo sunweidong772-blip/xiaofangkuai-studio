@@ -259,7 +259,7 @@ img{max-width:100%}
 
 <section id="contact" style="padding-top:8px"><div class="wrap"><div class="cta-panel">
 <div><h2>想试产品、采购考勤，<br>或做个软件？</h2><p>加入官方 QQ 群 1109731425，下载、反馈、学校机构考勤对接、定制开发需求，都可以在群里找管理员聊。</p></div>
-<a class="btn" href="#contact" onclick="window.xfkOpenSupport&&window.xfkOpenSupport();return false;">在线客服咨询</a> <a class="btn" href="#contact">官方群 1109731425</a></div></div></section>
+<a class="btn" href="#contact">官方群 1109731425</a></div></div></section>
 
 <footer><div class="wrap"><span>小方块信息技术工作室 · XIAOFANGKUAI STUDIO</span><span>用技术连接世界 · 让创意成就可能</span><span>软件 · 小程序 · App 定制开发</span></div></footer>
 <!-- 官网实时客服 -->
@@ -279,27 +279,13 @@ img{max-width:100%}
 .xfk-row{display:flex;gap:8px}.xfk-row input{flex:1}
 .xfk-send{background:#111;color:#fff;border:none;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer}
 </style>
-<button id="xfk-support-btn" type="button">💬 在线客服</button>
-<div id="xfk-support-panel" role="dialog" aria-label="在线客服">
-  <div class="xfk-head"><b>小方块工作室 · 在线客服</b><p id="xfk-status">产品咨询、考勤采购、定制开发都可以问。客服不在线时留言也会保存，急事加官方 QQ 群 1109731425。</p></div>
-  <div class="xfk-msgs" id="xfk-msgs"></div>
-  <div class="xfk-form">
-    <div class="xfk-row" id="xfk-profile">
-      <input id="xfk-nick" maxlength="30" placeholder="昵称（可选）">
-      <input id="xfk-contact" maxlength="60" placeholder="QQ/微信/邮箱（可选，方便回复你）">
-    </div>
-    <div class="xfk-row">
-      <input id="xfk-input" maxlength="1000" placeholder="输入消息，回车发送">
-      <button class="xfk-send" id="xfk-send" type="button">发送</button>
-    </div>
-  </div>
-</div>
 <script>
 (function(){
 var API="https://jduouhfpbcocthcgrvhd.supabase.co/functions/v1/studio-support";
 var btn=document.getElementById("xfk-support-btn"),panel=document.getElementById("xfk-support-panel"),
 msgs=document.getElementById("xfk-msgs"),input=document.getElementById("xfk-input"),
 statusEl=document.getElementById("xfk-status");
+if(!btn||!panel)return; /* 飞书客服入口已下线，后端保留 */
 var sess=null,lastId=0,pollTimer=null;
 try{sess=JSON.parse(localStorage.getItem("xfk-support")||"null")}catch(e){}
 function addMsg(sender,text){
